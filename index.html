@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iscrizione · Il Natale di Greccio 2026</title>
+<meta name="description" content="Scheda di iscrizione al concorso creativo per le scuole – Natale in Piazzetta 2026, Materdomini (Nocera Superiore), 5–8 dicembre.">
+<meta property="og:title" content="Iscrizione · Il Natale di Greccio 2026">
+<meta property="og:description" content="Concorso creativo per le scuole – Natale in Piazzetta 2026, 5–8 dicembre. Iscrizioni entro il 4 dicembre.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#185c44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --verde:#185c44; --verde-scuro:#0f3d2d; --rosso:#a8323a; --oro:#c9a24a;
+    --carta:#fbf7f0; --inchiostro:#22201c; --grigio:#6b665c; --bordo:#d9d0c1;
+    --errore:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--inchiostro); background:var(--verde-scuro);
+    line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  .cielo{
+    background:
+      radial-gradient(circle at 20% 15%,rgba(255,255,255,.9) 0 1px,transparent 2px),
+      radial-gradient(circle at 70% 8%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+      radial-gradient(circle at 85% 30%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+      radial-gradient(circle at 40% 35%,rgba(255,255,255,.6) 0 1px,transparent 2px),
+      radial-gradient(circle at 10% 45%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+      linear-gradient(180deg,#0b2a20 0%,var(--verde) 100%);
+    color:#fff; text-align:center;
+    padding:2.5rem 1.25rem 4.5rem;
+  }
+  .stella{font-size:2.2rem;line-height:1;color:var(--oro);filter:drop-shadow(0 0 10px rgba(201,162,74,.7))}
+  .cielo h1{
+    font-family:Georgia,"Times New Roman",serif; font-weight:normal;
+    font-size:clamp(1.8rem,7vw,2.6rem); margin:.6rem 0 .3rem; letter-spacing:.01em;
+  }
+  .cielo .sotto{margin:0;opacity:.92;font-size:1rem}
+  .cielo .date{
+    display:inline-block;margin-top:1rem;padding:.35rem .9rem;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:.9rem;
+  }
+  main{
+    max-width:34rem;margin:-3rem auto 0;padding:0 1rem 3rem;position:relative;
+  }
+  .scheda{
+    background:var(--carta);border-radius:14px;padding:1.5rem 1.25rem 1.75rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);border-top:5px solid var(--rosso);
+  }
+  .intro{margin:0 0 1.25rem;color:var(--grigio);font-size:.95rem}
+  .intro strong{color:var(--inchiostro)}
+  .campo{margin-bottom:1.1rem}
+  label{display:block;font-weight:600;margin-bottom:.35rem}
+  label .opz{font-weight:normal;color:var(--grigio);font-size:.85rem}
+  label .obb{color:var(--rosso)}
+  input,textarea{
+    width:100%;font:inherit;font-size:16px; /* 16px evita lo zoom su iOS */
+    padding:.75rem .85rem;border:1px solid var(--bordo);border-radius:8px;background:#fff;color:inherit;
+  }
+  textarea{min-height:6rem;resize:vertical}
+  input:focus,textarea:focus{outline:3px solid rgba(24,92,68,.25);border-color:var(--verde)}
+  .aiuto{font-size:.82rem;color:var(--grigio);margin-top:.3rem}
+  .err{display:none;color:var(--errore);font-size:.85rem;margin-top:.3rem}
+  .campo.invalido input,.campo.invalido textarea{border-color:var(--errore)}
+  .campo.invalido .err{display:block}
+  button{
+    width:100%;font:inherit;font-weight:700;font-size:1.05rem;
+    padding:.95rem 1rem;border:0;border-radius:10px;cursor:pointer;
+    background:var(--verde);color:#fff;margin-top:.5rem;
+  }
+  button:hover{background:var(--verde-scuro)}
+  button[disabled]{opacity:.65;cursor:wait}
+  .msg{margin-top:1rem;padding:.85rem 1rem;border-radius:8px;display:none}
+  .msg.errore{display:block;background:#fbe9e7;color:var(--errore);border:1px solid #f3c1bb}
+  .esito{text-align:center;padding:1rem .25rem}
+  .esito .ok{
+    width:3.5rem;height:3.5rem;border-radius:50%;margin:0 auto .75rem;
+    display:grid;place-items:center;background:var(--verde);color:#fff;font-size:1.8rem;
+  }
+  .esito h2{font-family:Georgia,serif;font-weight:normal;margin:.25rem 0 .5rem}
+  .riepilogo{
+    text-align:left;background:#fff;border:1px solid var(--bordo);border-radius:8px;
+    padding:.75rem 1rem;margin:1rem 0;font-size:.92rem
+  }
+  .riepilogo dt{color:var(--grigio);font-size:.8rem}
+  .riepilogo dd{margin:0 0 .5rem;font-weight:600;word-break:break-word}
+  .link-sec{background:none;color:var(--verde);text-decoration:underline;font-weight:600;padding:.5rem;width:auto}
+  .link-sec:hover{background:none;color:var(--verde-scuro)}
+  footer{text-align:center;color:rgba(255,255,255,.75);font-size:.82rem;padding:0 1rem 2rem}
+  footer a{color:#fff}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="cielo">
+  <div class="stella" aria-hidden="true">★</div>
+  <h1>Il Natale di Greccio 2026</h1>
+  <p class="sotto">Concorso creativo per le scuole · Natale in Piazzetta</p>
+  <span class="date">Materdomini, Nocera Superiore · 5–8 dicembre</span>
+</header>
+
+<main>
+  <section class="scheda" id="scheda">
+
+    <div id="chiuso" hidden>
+      <p><strong>Le iscrizioni sono chiuse.</strong> Il termine era il 4 dicembre 2026 alle 23:59. Grazie a tutti!</p>
+    </div>
+
+    <form id="f" novalidate>
+      <p class="intro">
+        La partecipazione è <strong>gratuita</strong>. Iscrizioni entro il <strong>4 dicembre 2026 alle ore 23:59</strong>.<br>
+        Il titolo indicato deve coincidere con quello riportato sull’elaborato consegnato il 5 dicembre.
+      </p>
+
+      <div class="campo">
+        <label for="scuola">Scuola o nome <span class="obb" aria-hidden="true">*</span></label>
+        <input id="scuola" name="entry.2092238618" required autocomplete="organization" maxlength="200">
+        <div class="err">Indica la scuola o il tuo nome.</div>
+      </div>
+
+      <div class="campo">
+        <label for="classe">Classe o gruppo <span class="obb" aria-hidden="true">*</span></label>
+        <input id="classe" name="entry.1556369182" required maxlength="200" placeholder="es. 3ª B, Gruppo Scout…">
+        <div class="err">Indica la classe o il gruppo.</div>
+      </div>
+
+      <div class="campo">
+        <label for="titolo">Titolo esatto dell’elaborato <span class="obb" aria-hidden="true">*</span></label>
+        <input id="titolo" name="entry.479301265" required maxlength="300">
+        <div class="aiuto">Deve essere identico a quello scritto sull’elaborato.</div>
+        <div class="err">Indica il titolo dell’elaborato.</div>
+      </div>
+
+      <div class="campo">
+        <label for="docente">Docente referente <span class="opz">(facoltativo)</span></label>
+        <input id="docente" name="entry.1100236001" autocomplete="name" maxlength="200">
+      </div>
+
+      <div class="campo">
+        <label for="email">Email <span class="opz">(facoltativa)</span></label>
+        <input id="email" name="entry.1350320859" type="email" inputmode="email" autocomplete="email" maxlength="200">
+        <div class="err">L’indirizzo email non sembra valido.</div>
+      </div>
+
+      <div class="campo">
+        <label for="note">Note <span class="opz">(facoltative)</span></label>
+        <textarea id="note" name="entry.1405429151" maxlength="2000"></textarea>
+      </div>
+
+      <button type="submit" id="invia">Invia l’iscrizione</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+
+    <div class="esito" id="esito" hidden>
+      <div class="ok" aria-hidden="true">✓</div>
+      <h2>Iscrizione inviata!</h2>
+      <p>Grazie, abbiamo ricevuto i vostri dati. Ricordate di consegnare l’elaborato il <strong>5 dicembre</strong> con lo stesso titolo.</p>
+      <dl class="riepilogo" id="riepilogo"></dl>
+      <button type="button" class="link-sec" id="altra">Iscrivi un altro elaborato</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Problemi con il modulo? <a href="https://docs.google.com/forms/d/e/1FAIpQLScy5bxgrKrAgJNhhnSSwtPwGWFm6UQaky_q_chLMemIacG5qQ/viewform" rel="noopener">Apri il modulo Google</a>
+</footer>
+
+<script>
+(function () {
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScy5bxgrKrAgJNhhnSSwtPwGWFm6UQaky_q_chLMemIacG5qQ/formResponse';
+  var SCADENZA = new Date('2026-12-04T23:59:59+01:00'); // ora italiana
+
+  var form = document.getElementById('f');
+  var btn = document.getElementById('invia');
+  var msg = document.getElementById('msg');
+  var esito = document.getElementById('esito');
+
+  if (new Date() > SCADENZA) {
+    form.hidden = true;
+    document.getElementById('chiuso').hidden = false;
+    return;
+  }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function valida() {
+    var primoErrore = null;
+    form.querySelectorAll('.campo').forEach(function (c) {
+      var el = c.querySelector('input,textarea');
+      var v = el.value.trim();
+      var ok = true;
+      if (el.required && !v) ok = false;
+      if (el.type === 'email' && v && !EMAIL_RE.test(v)) ok = false;
+      c.classList.toggle('invalido', !ok);
+      if (!ok && !primoErrore) primoErrore = el;
+    });
+    if (primoErrore) primoErrore.focus();
+    return !primoErrore;
+  }
+
+  form.addEventListener('input', function (ev) {
+    var c = ev.target.closest('.campo');
+    if (c) c.classList.remove('invalido');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    msg.className = 'msg';
+    if (!valida()) return;
+
+    var dati = new URLSearchParams();
+    var riepilogo = [];
+    form.querySelectorAll('input,textarea').forEach(function (el) {
+      var v = el.value.trim();
+      dati.append(el.name, v);
+      if (v) riepilogo.push([form.querySelector('label[for="' + el.id + '"]').firstChild.textContent.trim(), v]);
+    });
+
+    btn.disabled = true;
+    btn.textContent = 'Invio in corso…';
+
+    // Google Forms non espone CORS: la risposta è "opaca" ma i dati vengono registrati.
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: dati })
+      .then(function () {
+        var dl = document.getElementById('riepilogo');
+        dl.innerHTML = '';
+        riepilogo.forEach(function (r) {
+          var dt = document.createElement('dt'); dt.textContent = r[0];
+          var dd = document.createElement('dd'); dd.textContent = r[1];
+          dl.appendChild(dt); dl.appendChild(dd);
+        });
+        form.hidden = true;
+        esito.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function () {
+        msg.className = 'msg errore';
+        msg.textContent = 'Invio non riuscito: controlla la connessione e riprova. Se il problema continua usa il link “Apri il modulo Google” in fondo alla pagina.';
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Invia l’iscrizione';
+      });
+  });
+
+  document.getElementById('altra').addEventListener('click', function () {
+    ['titolo', 'note'].forEach(function (id) { document.getElementById(id).value = ''; });
+    esito.hidden = true;
+    form.hidden = false;
+    document.getElementById('titolo').focus();
+  });
+})();
+</script>
+</body>
+</html>
